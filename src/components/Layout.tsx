@@ -214,7 +214,33 @@ function CookieBanner() {
   );
 }
 
+/**
+ * Ankerlinks (href="#contact", "#aanbod") zelf afhandelen: scrollen naar de sectie
+ * zonder dat de router de hash als pagina ziet (nodig voor hash-routing in de preview).
+ */
+function useAnchorLinks() {
+  useEffect(() => {
+    const onClick = (e: MouseEvent) => {
+      if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      const a = (e.target as Element | null)?.closest?.("a");
+      const href = a?.getAttribute("href");
+      if (!href || href.length < 2 || !href.startsWith("#") || href.startsWith("#/")) return;
+      const el = document.getElementById(decodeURIComponent(href.slice(1)));
+      if (!el) return;
+      e.preventDefault();
+      const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      el.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
+      if (!el.hasAttribute("tabindex")) el.setAttribute("tabindex", "-1");
+      el.focus({ preventScroll: true });
+      if (import.meta.env.VITE_PREVIEW !== "1") history.replaceState(history.state, "", href);
+    };
+    document.addEventListener("click", onClick);
+    return () => document.removeEventListener("click", onClick);
+  }, []);
+}
+
 export default function Layout({ children }: { children: ReactNode }) {
+  useAnchorLinks();
   const { pathname, hash } = useLocation();
   useEffect(() => {
     if (hash) {
