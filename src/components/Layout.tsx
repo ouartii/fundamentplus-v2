@@ -4,6 +4,7 @@ import { Menu, X, Phone, Mail, MapPin, ArrowRight, Send } from "lucide-react";
 import { NAV, SERVICES_NAV, FOOTER_LINKS, CERTS, SITE } from "../content/site";
 import { HouseDefs } from "./ui";
 import { pageView, setConsent, track } from "../lib/analytics";
+import { ChatLauncher } from "./chat/ChatLauncher";
 
 function Logo({ white = false }: { white?: boolean }) {
   return (
@@ -257,6 +258,7 @@ export default function Layout({ children }: { children: ReactNode }) {
       <main id="inhoud">{children}</main>
       <Footer />
       <MobileStickyBar />
+      <ChatLauncher />
       <CookieBanner />
     </>
   );

@@ -14,7 +14,9 @@ function fp_config(): array {
         'from'      => 'noreply@fundamentplus.nl',
         'from_name' => 'FundamentPlus website',
         'smtp'      => null, // ['host'=>'', 'port'=>587, 'user'=>'', 'pass'=>'', 'secure'=>'tls']
-        'origins'   => ['https://fundamentplus.nl', 'https://www.fundamentplus.nl', 'https://new.fundamentplus.nl'],
+        'origins'   => ['https://fundamentplus.nl', 'https://www.fundamentplus.nl', 'https://new.fundamentplus.nl', 'https://2.fundamentplus.nl'],
+        'anthropic' => null, // chatbot-AI: ['api_key' => '', 'model' => 'claude-haiku-5-5', 'max_tokens' => 350]
+        'chat_log'  => true, // geanonimiseerd chatlogboek in private/chatlogs (3 maanden)
     ];
 }
 

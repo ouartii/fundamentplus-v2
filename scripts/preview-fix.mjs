@@ -15,4 +15,7 @@ html = html
   .replace(/<!--tracking-->|<!--app-->/g, "");
 fs.writeFileSync(path.join(dir, "index.html"), html);
 for (const f of ["api", ".htaccess", "og-image.jpg"]) fs.rmSync(path.join(dir, f), { recursive: true, force: true });
+// Kennisbank voor de chatbot uit de productiebuild (npm run build eerst)
+if (fs.existsSync("dist/kb.json")) fs.copyFileSync("dist/kb.json", path.join(dir, "kb.json"));
+else console.warn("let op: dist/kb.json ontbreekt, draai eerst npm run build");
 console.log("preview klaar");
