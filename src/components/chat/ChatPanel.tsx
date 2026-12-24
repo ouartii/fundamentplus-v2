@@ -419,11 +419,11 @@ export default function ChatPanel({ open, onClose }: { open: boolean; onClose: (
       aria-hidden={!open}
       className={`${open ? "flex" : "hidden"} fixed inset-0 z-50 flex-col bg-paper sm:inset-auto sm:bottom-6 sm:right-6 sm:h-[min(680px,calc(100vh-48px))] sm:w-[410px] sm:overflow-hidden sm:rounded-[1.75rem] sm:shadow-[0_24px_60px_-12px_rgba(36,32,42,.45)]`}
     >
-      <header className="flex items-center gap-3 bg-plum px-4 pb-3 pt-[max(12px,env(safe-area-inset-top))] text-white">
+      <header className="flex items-center gap-3 chat-gradient px-4 pb-3 pt-[max(12px,env(safe-area-inset-top))] text-white">
         <BotIcon />
         <div className="min-w-0 flex-1">
           <p className="font-display text-[20px] font-bold leading-none">{BOT.name}</p>
-          <p className="mt-1 truncate text-[13px] text-white/80">{BOT.subtitle}</p>
+          <p className="mt-1 truncate text-[13px] text-white/95">{BOT.subtitle}</p>
         </div>
         <a href={SITE.phoneHref} className="grid h-11 w-11 place-items-center rounded-full hover:bg-white/10" aria-label={`Bel FundamentPlus: ${SITE.phone}`}>
           <Phone size={19} aria-hidden="true" />
@@ -438,7 +438,7 @@ export default function ChatPanel({ open, onClose }: { open: boolean; onClose: (
           if (m.from === "user")
             return (
               <div key={m.id} className="flex justify-end">
-                <p className="max-w-[85%] whitespace-pre-wrap break-words rounded-[1.25rem] rounded-br-md bg-plum px-4 py-2.5 text-[15px] text-white">{m.text}</p>
+                <p className="max-w-[85%] whitespace-pre-wrap break-words rounded-[1.25rem] rounded-br-md chat-gradient px-4 py-2.5 text-[15px] text-white">{m.text}</p>
               </div>
             );
           return (
@@ -549,7 +549,7 @@ export default function ChatPanel({ open, onClose }: { open: boolean; onClose: (
           <button
             type="submit"
             disabled={busy || inputKind === "none"}
-            className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-plum text-white hover:bg-plum-deep disabled:opacity-40"
+            className="grid h-11 w-11 shrink-0 place-items-center rounded-full chat-gradient text-white transition duration-300 disabled:opacity-40"
             aria-label="Versturen"
           >
             <ArrowUp size={20} aria-hidden="true" />
