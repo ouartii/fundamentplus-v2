@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+Disallow: /api/
+Disallow: /bedankt/
+Disallow: /kb.json
+
+Sitemap: https://fundamentplus.nl/sitemap.xml
