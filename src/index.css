@@ -57,6 +57,12 @@
 .fade-up { opacity: 0; transform: translateY(18px); transition: opacity .7s ease, transform .7s ease; }
 .is-in .fade-up, .is-in.fade-up { opacity: 1; transform: none; }
 @media (prefers-reduced-motion: reduce) { .grow, .fade-up { transform: none !important; opacity: 1 !important; } }
+/* Chatbot: verloop van diep paars via logo-paars naar logo-roze (witte tekst haalt overal WCAG AA) */
+.chat-gradient { background-image: linear-gradient(120deg, #6E1A78 0%, #9D258F 48%, #D6007E 100%); background-size: 130% 100%; background-position: 0% 50%; }
+button.chat-gradient:hover:not(:disabled) { background-position: 100% 50%; }
+header.chat-gradient { background-size: 100% 100%; }
+.chat-glow { box-shadow: 0 14px 32px -10px rgba(214, 0, 126, .55), 0 4px 12px -4px rgba(110, 26, 120, .45); }
+
 @keyframes rise { from { opacity: 0; transform: translateY(28px); } to { opacity: 1; transform: none; } }
 .rise { animation: rise .9s cubic-bezier(.2,.8,.2,1) both; }
 @media (prefers-reduced-motion: reduce) { .rise { animation: none; } }

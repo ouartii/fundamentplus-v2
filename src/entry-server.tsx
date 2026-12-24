@@ -9,6 +9,7 @@ import { Aanmelden, Contact, OverOns, WerkenBij, Klachten, Jeugdstem, Privacy, B
 import { HeadProvider, renderHead, type Head } from "./lib/seo";
 export { ROUTES } from "./routes";
 export { SITE } from "./content/site";
+export { knowledgeBase, knowledgeIntro } from "./lib/knowledge";
 
 const pages: PageMap = {
   "/": Home,

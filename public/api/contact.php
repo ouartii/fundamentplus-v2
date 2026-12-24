@@ -61,7 +61,8 @@ foreach ($form['fields'] as $key => $label) {
 }
 $html = '<div style="font-family:Arial,sans-serif;font-size:15px"><h2 style="color:#9D258F">' . htmlspecialchars($form['label']) . '</h2><table cellpadding="0" cellspacing="0" style="border-collapse:collapse">' . $rows . '</table></div>';
 $cfg = fp_config();
-$sent = send_mail($cfg['to'], "{$form['label']}: $name", $html, $text, $data['email'], $attachment);
+$via = (($_POST['bron'] ?? '') === 'chatbot') ? '[Chat] ' : '';
+$sent = send_mail($cfg['to'], "$via{$form['label']}: $name", $html, $text, $data['email'], $attachment);
 if (!$sent) json_response(500, ['ok' => false, 'message' => 'Het versturen is niet gelukt.']);
 
 // Bevestiging naar de aanvrager (zonder het bericht terug te sturen)
